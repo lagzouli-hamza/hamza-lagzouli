@@ -44,10 +44,19 @@ export const education = [
 ];
 
 export const skills = [
-  { title: "Back-end", items: "Java, Spring Boot, Spring Security, JPA / Hibernate, API REST, JWT, Node.js" },
-  { title: "Front-end", items: "React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS" },
-  { title: "Données", items: "MySQL, Oracle, SQL, modélisation UML" },
-  { title: "Systèmes et réseaux", items: "Administration de serveurs, adressage IP, réseaux, support" },
+  {
+    title: "Back-end",
+    items: ["Java", "Spring Boot", "Spring Security", "JPA / Hibernate", "API REST", "JWT", "Node.js"],
+  },
+  {
+    title: "Front-end",
+    items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
+  },
+  { title: "Données", items: ["MySQL", "Oracle", "SQL", "UML"] },
+  {
+    title: "Systèmes",
+    items: ["Serveurs", "Réseaux", "Adressage IP", "Automatisation", "Git"],
+  },
 ];
 
 export const certifications = [

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import dashboard from "../assets/projects/sgme-tableau-de-bord.webp";
 import dashboardMobile from "../assets/projects/sgme-tableau-de-bord-mobile.webp";
 import incidents from "../assets/projects/sgme-pannes.webp";
@@ -22,7 +23,7 @@ const views = [
 
 const SgmeScreens = () => {
   const [active, setActive] = useState(0);
-  const view = views[active];
+  const { label: activeLabel, ...view } = views[active];
 
   return (
     <div>
@@ -34,11 +35,26 @@ const SgmeScreens = () => {
             aria-pressed={index === active}
             onClick={() => setActive(index)}
           >
-            {label}
+            {index === active && (
+              <motion.span className="switch-pill" layoutId="switch-pill" />
+            )}
+            <span>{label}</span>
           </button>
         ))}
       </div>
-      <Screen {...view} />
+      <div className="screens">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={activeLabel}
+            initial={{ clipPath: "inset(0 0 0 100%)" }}
+            animate={{ clipPath: "inset(0 0 0 0%)" }}
+            exit={{ opacity: 0.99 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Screen {...view} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </div>
   );
 };
