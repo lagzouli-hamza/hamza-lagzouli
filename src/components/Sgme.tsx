@@ -22,7 +22,7 @@ const Sgme = () => {
   const scale = useTransform(smooth, [0, 1], [reduced ? 1 : 0.78, 1]);
 
   return (
-    <section className="sgme" aria-labelledby="sgme">
+    <section className="sgme" id="projet-sgme" aria-labelledby="sgme">
       <div className="wrap">
         <h2 id="sgme">SGME</h2>
         <div className="columns">
@@ -41,7 +41,10 @@ const Sgme = () => {
               Java 17, Spring Boot, Spring Security, JWT, React, MySQL
             </p>
             <div className="actions">
-              <a className="button" href={`${person.github}/SGME-`} {...external}>
+              <a className="button" href="#etude-sgme">
+                Comment c’est construit
+              </a>
+              <a className="button quiet" href={`${person.github}/SGME-`} {...external}>
                 Lire le code
               </a>
             </div>

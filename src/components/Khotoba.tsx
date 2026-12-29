@@ -62,7 +62,7 @@ const Khotoba = () => {
   const glow = useTransform(open, [0, 0.5, 1], [0, 1, 0.7]);
 
   return (
-    <section className="khotoba" aria-labelledby="khotoba">
+    <section className="khotoba" id="projet-khotoba" aria-labelledby="khotoba">
       <div className="runway" ref={ref}>
         <div className="stage">
           <motion.div className="halo" style={{ opacity: glow }} />
@@ -117,6 +117,9 @@ const Khotoba = () => {
               {...external}
             >
               Voir la démo
+            </a>
+            <a className="button quiet" href="#etude-khotoba">
+              Comment c’est construit
             </a>
             <a
               className="button quiet"

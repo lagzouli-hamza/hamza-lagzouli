@@ -3,7 +3,7 @@ import type { MotionValue } from "motion/react";
 
 const vertex = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 
-// Sunset over the strait: sky, sun, far coast and moving water
+// The strait at sunset, then at night: moon, stars and the Cap Spartel lighthouse
 const fragment = `
 precision highp float;
 uniform vec2 size; uniform float time; uniform float dusk; uniform vec2 pointer;
@@ -25,6 +25,10 @@ vec3 sky(vec2 v,vec2 sun){
   float bands=fbm(vec2(v.x*1.6-time*.012,v.y*9.));
   c+=vec3(1.,.5,.35)*smoothstep(.5,.8,bands)*.16*(1.-dusk)*smoothstep(0.,.25,h)*smoothstep(1.,.5,h);
   c=mix(c,vec3(1.,.90,.66),smoothstep(R+.003,R-.003,d)*(1.-dusk*.6));
+  vec2 m=vec2(max(.055,size.x/size.y*.07),.94);
+  float full=smoothstep(.034,.031,length(v-m));
+  float bite=smoothstep(.034,.031,length(v-m-vec2(-.017,.008)));
+  c+=vec3(1.,.93,.78)*(full*(1.-bite)+.22*exp(-length(v-m)*14.))*smoothstep(.55,1.,dusk);
   return c;}
 void main(){
   vec2 v=gl_FragCoord.xy/size.y; float ratio=size.x/size.y;
@@ -40,6 +44,13 @@ void main(){
     vec2 q=vec2(floor(v.x*120.),0.);
     float lamp=step(.72,hash(q))*smoothstep(.0035,.0,abs(v.y-H-.006))*smoothstep(.35,.1,abs(fract(v.x*120.)-.5));
     c+=vec3(1.,.75,.35)*lamp*dusk*1.4;
+    vec2 light=vec2(ratio*.11,H+.072); vec2 d=v-light; float turn=cos(time*.55);
+    float tower=step(abs(d.x),.0045+max(0.,-d.y)*.03)*step(-.06,d.y)*step(d.y,0.);
+    c=mix(c,mix(vec3(.24,.11,.16),vec3(.14,.13,.12),dusk),tower);
+    float side=d.x*sign(turn);
+    float beam=smoothstep(.0,.02,side)*exp(-side*1.5/(abs(turn)+.05))
+      *smoothstep(.10,.0,abs(d.y-side*.03)/(side+.03));
+    c+=vec3(1.,.88,.58)*(beam*.5*abs(turn)+exp(-length(d)*70.)*(1.+pow(1.-abs(turn),6.)*2.))*dusk;
   }else{
     float z=(H-v.y)/H; float depth=1./(z+.04);
     float w=fbm(vec2((v.x-ratio*.5)*depth*2.6,depth*3.2+time*.55));
