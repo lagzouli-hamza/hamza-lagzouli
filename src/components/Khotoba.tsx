@@ -70,8 +70,8 @@ const Khotoba = () => {
           <motion.div className="door" style={{ scale }}>
             <img
               src={invitation}
-              width={488}
-              height={867}
+              width={976}
+              height={1734}
               alt="Invitation de fiançailles Khotoba, avec les noms, la date et le lieu"
             />
             <motion.img
