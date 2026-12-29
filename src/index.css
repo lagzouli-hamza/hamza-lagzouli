@@ -60,7 +60,7 @@ h3 { font-size: 1.375rem; line-height: 1.25; }
 
 /* Accueil */
 .hero { position: relative; display: grid; height: 100svh; min-height: 40rem; overflow: clip; isolation: isolate; }
-.strait { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; background: linear-gradient(#0a2b40, #f56b57 45%, #ffb86b 63%, #0a3440 64%); }
+.strait { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; background: linear-gradient(transparent 64%, #0a3440 64.2%), radial-gradient(circle at 50% 33%, #ffe6a8 min(27vw, 17svh), rgb(255 170 100 / .45) calc(min(27vw, 17svh) + 2px), transparent min(60vw, 42svh)), linear-gradient(#0a2b40, #f56b57 45%, #ffb86b 64%); }
 .contact .strait { background: linear-gradient(#03121a, #1a5261 63%, #04161d 64%); }
 .hero h1 { grid-area: 1 / 1; justify-self: center; font-size: 22.5vw; line-height: .84; text-align: center; color: var(--cream); }
 .line { position: relative; display: block; width: max-content; margin-inline: auto; overflow: clip; padding-block: .06em .16em; }
