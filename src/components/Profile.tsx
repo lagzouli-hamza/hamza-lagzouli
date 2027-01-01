@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import portrait from "../assets/images/hamza.webp";
+import { prefersStill, star } from "../motion";
+import Name from "./Name";
 
 const roles = ["Développeur full stack", "Java, Spring Boot et React"];
 
@@ -7,7 +9,7 @@ const Profile = () => {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersStill()) return;
     const timer = window.setInterval(
       () => setIndex((value) => (value + 1) % roles.length),
       3500,
@@ -17,9 +19,14 @@ const Profile = () => {
 
   return (
     <div className="profile">
-      <img src={portrait} width={384} height={384} alt="Portrait de Hamza Lagzouli" />
+      <div className="portrait">
+        <svg viewBox="3 3 34 34" aria-hidden="true">
+          <path d={star} />
+        </svg>
+        <img src={portrait} width={384} height={384} alt="Portrait de Hamza Lagzouli" />
+      </div>
       <div>
-        <h1>Hamza Lagzouli</h1>
+        <Name />
         <p className="roles">
           <span className="hidden">{roles[0]}</span>
           <span key={index} aria-hidden="true">

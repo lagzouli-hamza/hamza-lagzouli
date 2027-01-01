@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Award } from "lucide-react";
+import CopyButton from "./components/CopyButton";
 import Cover from "./components/Cover";
 import Experience from "./components/Experience";
 import Header from "./components/Header";
@@ -8,16 +9,14 @@ import Palette from "./components/Palette";
 import Profile from "./components/Profile";
 import Projects from "./components/Projects";
 import Section from "./components/Section";
+import Stack from "./components/Stack";
 import Tags from "./components/Tags";
 import { certifications, otherSkills, person } from "./data";
-import { technologies } from "./technologies";
 import { useTheme } from "./theme";
-import { useCopy } from "./useCopy";
 
 const App = () => {
   const { theme, toggle } = useTheme();
   const [isSearching, setIsSearching] = useState(false);
-  const { copied, copy } = useCopy(person.email);
 
   useEffect(() => {
     const open = (event: KeyboardEvent) => {
@@ -62,14 +61,7 @@ const App = () => {
         <Experience />
 
         <Section id="technologies" title="Technologies">
-          <ul className="stack">
-            {technologies.map(({ name, icon }) => (
-              <li key={name}>
-                <img className={`tech-${name.toLowerCase()}`} src={icon} width={24} height={24} alt="" />
-                {name}
-              </li>
-            ))}
-          </ul>
+          <Stack />
           <div className="also">
             <Tags items={otherSkills} />
           </div>
@@ -99,11 +91,7 @@ const App = () => {
               <a className="button" href={`mailto:${person.email}`}>
                 M’écrire
               </a>
-              <button className="button quiet" type="button" onClick={copy}>
-                <span aria-live="polite">
-                  {copied ? "Adresse copiée" : "Copier mon adresse"}
-                </span>
-              </button>
+              <CopyButton text={person.email} />
             </p>
           </div>
         </Section>

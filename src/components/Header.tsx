@@ -1,5 +1,6 @@
 import { Moon, Search, Sun } from "lucide-react";
 import type { Theme } from "../theme";
+import Roller from "./Roller";
 
 type HeaderProps = {
   theme: Theme;
@@ -25,13 +26,17 @@ const Header = ({ theme, onToggleTheme, onSearch }: HeaderProps) => (
       </button>
       <button
         className="icon-button"
+        data-theme-button
         type="button"
         aria-label={theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre"}
         onClick={onToggleTheme}
       >
-        {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        <span key={theme}>
+          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </span>
       </button>
     </div>
+    <Roller />
   </header>
 );
 
