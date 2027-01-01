@@ -1,5 +1,6 @@
 import invitation from "./assets/projects/khotoba-invitation.webp";
 import incidentList from "./assets/projects/sgme-detail-pannes.webp";
+import incidents from "./assets/projects/sgme-pannes.webp";
 import dashboard from "./assets/projects/sgme-tableau-de-bord.webp";
 import { person } from "./data";
 
@@ -8,8 +9,13 @@ export type Project = {
   name: string;
   summary: string;
   description: string;
-  image?: { src: string; width: number; height: number; alt: string; note?: string };
-  phoneImage?: { src: string; width: number; height: number };
+  image?: string;
+  screen?: {
+    src: string;
+    phoneSrc: string;
+    alt: string;
+    note: string;
+  };
   points: string[];
   stack: string[];
   links: { label: string; href: string }[];
@@ -23,12 +29,7 @@ export const projects: Project[] = [
     summary: "Invitations de fiançailles envoyées par WhatsApp",
     description:
       "Le couple compose son invitation en français, en arabe ou en darija, l’envoie par WhatsApp et suit les réponses en direct.",
-    image: {
-      src: invitation,
-      width: 976,
-      height: 1734,
-      alt: "Invitation de fiançailles Khotoba, avec les noms, la date et le lieu",
-    },
+    image: invitation,
     points: [
       "Un bot Node.js lit la file d’attente toutes les trois secondes et envoie à chaque invité son lien personnel.",
       "L’invité confirme ou décline sans créer de compte, et garde un QR code pour l’entrée.",
@@ -47,21 +48,20 @@ export const projects: Project[] = [
     summary: "Gestion du parc informatique d’une entreprise",
     description:
       "Un employé déclare une panne, un technicien la prend en charge, et chaque pièce utilisée sort automatiquement du stock.",
-    image: {
-      src: dashboard,
-      width: 2040,
-      height: 1275,
-      alt: "Tableau de bord SGME : parc total, pannes ouvertes, stock critique et coût de maintenance",
-      note: "Capture réalisée avec des données fictives.",
+    image: dashboard,
+    screen: {
+      src: incidents,
+      phoneSrc: incidentList,
+      alt: "Suivi des pannes dans SGME, avec leur urgence et leur statut",
+      note: "Captures réalisées avec des données fictives.",
     },
-    phoneImage: { src: incidentList, width: 780, height: 1056 },
     points: [
       "Quatre rôles avec des accès différents, connexion par JWT.",
       "Pièces, réparation et statut changent dans une seule transaction : s’il manque une pièce, rien n’est enregistré à moitié.",
       "Une panne urgente ouverte depuis plus de quatre heures remonte à la direction. Un prêt est rappelé deux jours avant son retour.",
       "Journal d’audit, exports CSV et bons d’intervention en PDF.",
     ],
-    stack: ["Java 17", "Spring Boot", "Spring Security", "JWT", "React", "MySQL"],
+    stack: ["Java 17", "Spring Boot", "React", "MySQL", "Spring Security", "JWT"],
     links: [{ label: "Code", href: `${person.github}/SGME-` }],
   },
   {
@@ -75,7 +75,7 @@ export const projects: Project[] = [
       "Les jetons d’accès restent côté serveur : le navigateur ne reçoit que les messages.",
       "Chiffrement AES-GCM en base, avec un vecteur aléatoire neuf à chaque enregistrement.",
     ],
-    stack: ["Java", "Spring Boot", "PostgreSQL", "API Gmail", "React"],
+    stack: ["Java", "Spring Boot", "React", "PostgreSQL", "API Gmail"],
     links: [{ label: "Code", href: `${person.github}/GLAG` }],
   },
 ];

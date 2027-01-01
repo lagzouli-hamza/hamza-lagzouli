@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Award } from "lucide-react";
 import CopyButton from "./components/CopyButton";
 import Cover from "./components/Cover";
+import Cursor from "./components/Cursor";
 import Experience from "./components/Experience";
 import Header from "./components/Header";
 import Overview from "./components/Overview";
@@ -101,6 +102,7 @@ const App = () => {
         <p>Conçu et développé par Hamza Lagzouli, à Tanger.</p>
       </footer>
 
+      <Cursor />
       <Palette
         open={isSearching}
         onClose={() => setIsSearching(false)}
