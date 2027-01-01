@@ -1,4 +1,5 @@
 import { MotionConfig } from "motion/react";
+import Brief from "./components/Brief";
 import CaseStudy from "./components/CaseStudy";
 import Contact from "./components/Contact";
 import Glag from "./components/Glag";
@@ -20,6 +21,7 @@ const App = () => (
     <Nav />
 
     <Hero />
+    <Brief />
 
     <main id="projets">
       <Projects />

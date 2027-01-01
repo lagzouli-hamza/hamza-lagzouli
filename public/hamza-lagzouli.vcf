@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:Lagzouli;Hamza;;;
+FN;CHARSET=UTF-8:Hamza Lagzouli
+TITLE;CHARSET=UTF-8:Développeur full stack (Java, Spring Boot, React)
+EMAIL;TYPE=INTERNET:lagzoulihamza41@gmail.com
+ADR;TYPE=WORK:;;;Tanger;;;Maroc
+URL:https://hamza-lagzouli.vercel.app/
+URL:https://www.linkedin.com/in/hamza-lagzouli/
+URL:https://github.com/lagzouli-hamza
+END:VCARD

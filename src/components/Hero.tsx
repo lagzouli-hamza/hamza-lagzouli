@@ -8,6 +8,7 @@ import {
 } from "motion/react";
 import cv from "../assets/CV.pdf";
 import portrait from "../assets/images/hamza-detoure.webp";
+import Lantern from "./Lantern";
 import Strait from "./Strait";
 
 const lines = ["Hamza", "Lagzouli"];
@@ -44,20 +45,10 @@ const Hero = () => {
     <header className={isNight ? "hero is-night" : "hero"} ref={ref} id="top">
       <Strait dusk={dusk} />
 
-      <button
-        className="sky"
-        type="button"
-        onClick={() => setIsNight((value) => !value)}
-      >
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          {isNight ? (
-            <path d="M12 6a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm-1-5h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3z" />
-          ) : (
-            <path d="M20.6 15.2A9.2 9.2 0 0 1 8.8 3.4a9.2 9.2 0 1 0 11.8 11.8z" />
-          )}
-        </svg>
-        {isNight ? "Revoir le soleil" : "Voir la nuit"}
-      </button>
+      <Lantern
+        isNight={isNight}
+        onPull={() => setIsNight((value) => !value)}
+      />
 
       <h1 aria-label="Hamza Lagzouli">
         {lines.map((line, lineIndex) => (

@@ -72,13 +72,27 @@ h3 { font-size: 1.375rem; line-height: 1.25; }
 /* Accueil */
 .hero { position: relative; display: grid; height: 100svh; min-height: 40rem; overflow: clip; isolation: isolate; }
 .strait { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; background: linear-gradient(transparent 64%, #0a3440 64.2%), radial-gradient(circle at 50% 33%, #ffe6a8 min(27vw, 17svh), rgb(255 170 100 / .45) calc(min(27vw, 17svh) + 2px), transparent min(60vw, 42svh)), linear-gradient(#0a2b40, #f56b57 45%, #ffb86b 64%); }
-.sky {
-  position: absolute; z-index: 4; top: max(1rem, env(safe-area-inset-top)); right: max(1.25rem, calc((100vw - 78rem) / 2));
-  display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem 0 .8rem;
-  border: 0; border-radius: 99px; background: rgb(4 22 29 / .5); color: var(--cream); font: inherit; font-size: .9375rem; font-weight: 650; cursor: pointer;
-}
-.sky:hover { background: rgb(4 22 29 / .8); }
-.sky svg { fill: var(--gold); }
+.lantern { position: absolute; z-index: 4; top: 0; right: 1.1rem; width: 2.9rem; padding-top: 1.1rem; color: var(--cream); }
+.lantern button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; transform-origin: 50% 0; touch-action: none; cursor: grab; }
+.lantern button:active { cursor: grabbing; }
+.lantern button:focus-visible { border-radius: 1rem; }
+.lantern button::before { content: ""; position: absolute; inset: -130%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 200 110 / .5), transparent); opacity: 0; transition: opacity .9s; pointer-events: none; }
+.lantern button::after { content: ""; position: absolute; inset: -.5rem -.6rem; }
+.lantern svg { position: relative; width: 100%; overflow: visible; }
+.lantern .lantern-cord { position: absolute; top: 1.1rem; pointer-events: none; }
+.lantern-cord path { stroke: var(--night); stroke-width: 2; transition: stroke .9s; }
+.lantern-metal { fill: #2c1712; transition: fill .9s; }
+.lantern-glass { fill: #b4493a; transition: fill .9s; }
+.lantern-lines { fill: none; stroke: #2c1712; stroke-width: 2; transition: stroke .9s; }
+.lantern-star { fill: #ffd9a0; transition: fill .9s; }
+.is-lit button::before { opacity: 1; }
+.is-lit .lantern-cord path, .is-lit .lantern-lines { stroke: #b98238; }
+.is-lit .lantern-metal { fill: #b98238; }
+.is-lit .lantern-glass { fill: #ffc860; }
+.is-lit .lantern-star { fill: #fff8e2; }
+.lantern-hint { position: absolute; right: calc(100% + .7rem); top: 2.7rem; font-size: .9375rem; font-weight: 650; pointer-events: none; }
+@media (min-width: 800px) { .lantern { right: 2.5vw; width: 4.25rem; padding-top: clamp(2rem, 16svh, 9rem); } .lantern .lantern-cord { top: clamp(2rem, 16svh, 9rem); } .lantern-hint { inset: auto 0 -2.1rem; text-align: center; } }
+@media (min-width: 700px) and (max-aspect-ratio: 1/1) { .lantern { padding-top: 2.5svh; } .lantern .lantern-cord { top: 2.5svh; } }
 .contact .strait, .is-night .strait { background: linear-gradient(#03121a, #1a5261 63%, #04161d 64%); }
 .hero h1 { grid-area: 1 / 1; justify-self: center; font-size: 22.5vw; line-height: .84; text-align: center; color: var(--cream); }
 .line { position: relative; display: block; width: max-content; margin-inline: auto; overflow: clip; padding-block: .06em .16em; }
@@ -114,6 +128,15 @@ h3 { font-size: 1.375rem; line-height: 1.25; }
 }
 @media (max-width: 379px) { .nav a { padding-inline: .65rem; } }
 @media (max-width: 399px) and (max-height: 720px) { .line:last-child { bottom: 19rem; } }
+
+/* En bref */
+.brief { padding-top: clamp(4rem, 9vw, 7rem); }
+.brief h2 { font-size: clamp(1.75rem, 5vw, 3rem); font-weight: 850; letter-spacing: -.02em; }
+.brief dl { display: grid; gap: 1.5rem 3rem; margin: 1.75rem 0 0; }
+.brief dt { color: #a9c3c8; }
+.brief dd { margin: .1rem 0 0; font-size: clamp(1.35rem, 2.6vw, 1.9rem); font-weight: 750; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.brief small { margin-left: .6rem; font-size: 1rem; font-weight: 500; color: var(--gold); white-space: nowrap; }
+@media (min-width: 800px) { .brief dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 4rem; margin-top: 2.5rem; } }
 
 /* Index des projets */
 .is-khotoba { --back: #143628; --ink: #f8efdf; --mark: #ffd27a; }
@@ -281,4 +304,5 @@ h3 { font-size: 1.375rem; line-height: 1.25; }
   .traveller { display: none; }
   .button, .index-row, .index-name, .index-reel { transition: none; }
   .study[open] { animation: none; }
+  .lantern * , .lantern button::before { transition: none; }
 }
