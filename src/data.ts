@@ -3,7 +3,7 @@ export const person = {
   email: "lagzoulihamza41@gmail.com",
   github: "https://github.com/lagzouli-hamza",
   linkedin: "https://www.linkedin.com/in/hamza-lagzouli/",
-  site: "https://hamza-lagzouli.vercel.app/",
+  site: "https://hamza-lagzouli.com/",
 };
 
 export const experiences = [
