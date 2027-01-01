@@ -42,7 +42,10 @@ const ProjectSheet = ({ project, onClose }: ProjectSheetProps) => {
           </button>
           <ProjectStage project={project} />
           <div className="sheet-body">
-            <h2 id="sheet-title">{project.name}</h2>
+            <h2 id="sheet-title">
+              {project.name}
+              {project.status && <span className="status">{project.status}</span>}
+            </h2>
             <p>{project.description}</p>
             <ul className="points">
               {project.points.map((point) => (

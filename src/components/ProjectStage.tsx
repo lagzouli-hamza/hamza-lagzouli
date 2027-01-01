@@ -36,9 +36,34 @@ const Mailboxes = () => (
   </svg>
 );
 
+const keys = [18, 26, 14, 22];
+
+// A script takes the rows one after another and ticks them off
+const Automation = () => (
+  <svg className="automation" viewBox="0 0 320 200" aria-hidden="true">
+    <rect x="52" y="22" width="216" height="156" rx="12" fill="#fff" />
+    {[0, 1, 2, 3].map((row) => (
+      <g key={row} transform={`translate(0 ${34 + row * 35})`}>
+        <rect x="68" y="6" width="18" height="18" rx="5" fill="none" stroke="#b9bfd0" strokeWidth="2.5" />
+        <g className="done" style={{ animationDelay: `${row * 0.8}s` }}>
+          <rect x="67" y="5" width="20" height="20" rx="6" fill="#16865a" />
+          <path d="M72 15l4 4 7-8" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+        <rect x="100" y="7" width={62 + ((row * 31) % 40)} height="6" rx="3" fill="#2b2f3a" />
+        <rect x="100" y="18" width={92 - keys[row]} height="5" rx="2.5" fill="#c3c8d2" />
+      </g>
+    ))}
+    <g className="robot">
+      <path d="M0 0l17 7-7 3-3 7z" fill="#2b2f3a" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+    </g>
+  </svg>
+);
+
 const ProjectStage = ({ project }: { project: Project }) => (
   <div className={`stage stage-${project.slug}`} aria-hidden="true">
-    {project.image ? <img src={project.image} alt="" /> : <Mailboxes />}
+    {project.image && <img src={project.image} alt="" />}
+    {project.slug === "glag" && <Mailboxes />}
+    {project.slug === "automatisation" && <Automation />}
   </div>
 );
 

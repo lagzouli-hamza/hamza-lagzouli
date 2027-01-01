@@ -1,4 +1,7 @@
 import invitation from "./assets/projects/khotoba-invitation.webp";
+import basket from "./assets/projects/qoffa-accueil.webp";
+import groceries from "./assets/projects/qoffa-courses.webp";
+import groceriesOnPhone from "./assets/projects/qoffa-detail-courses.webp";
 import incidentList from "./assets/projects/sgme-detail-pannes.webp";
 import incidents from "./assets/projects/sgme-pannes.webp";
 import dashboard from "./assets/projects/sgme-tableau-de-bord.webp";
@@ -7,6 +10,7 @@ import { person } from "./data";
 export type Project = {
   slug: string;
   name: string;
+  status?: string;
   summary: string;
   description: string;
   image?: string;
@@ -77,5 +81,42 @@ export const projects: Project[] = [
     ],
     stack: ["Java", "Spring Boot", "React", "PostgreSQL", "API Gmail"],
     links: [{ label: "Code", href: `${person.github}/GLAG` }],
+  },
+  {
+    slug: "qoffa",
+    name: "Qoffa",
+    status: "En cours",
+    summary: "Le menu du mois et les courses, selon le budget",
+    description:
+      "On donne un budget, le nombre de personnes et une ville. Qoffa propose un menu marocain pour 30 jours et la liste de courses, sans dépasser le budget.",
+    image: basket,
+    screen: {
+      src: groceries,
+      phoneSrc: groceriesOnPhone,
+      alt: "Liste de courses de la semaine dans Qoffa, avec les quantités et les prix",
+      note: "L’interface est en darija. La démo en ligne n’est pas encore disponible.",
+    },
+    points: [
+      "Le menu est construit par la meilleure recette à chaque repas, puis les plats les plus chers sont remplacés jusqu’à tenir dans le budget.",
+      "Les quantités sont arrondies à ce que l’on peut acheter, et les restes servent la semaine suivante.",
+      "Les prix dépendent de la ville et se corrigent en touchant un prix.",
+      "Première version en Node.js et Express, refaite avec Spring Boot.",
+    ],
+    stack: ["Java 21", "Spring Boot", "React", "MySQL", "TypeScript", "Docker"],
+    links: [{ label: "Code", href: `${person.github}/qoffa` }],
+  },
+  {
+    slug: "automatisation",
+    name: "Outils d’automatisation",
+    summary: "Scripts et outils internes contre les tâches répétitives",
+    description:
+      "Chez STE Web Media Network, j’ai créé des scripts et de petites applications internes pour faire à la place des équipes ce qu’elles répétaient chaque jour.",
+    points: [
+      "Scripts iMacros et JavaScript qui exécutent les tâches répétitives.",
+      "Traitement et organisation des données.",
+      "Outils internes développés à partir des besoins des collaborateurs.",
+    ],
+    stack: ["JavaScript", "iMacros", "HTML", "CSS"],
+    links: [],
   },
 ];

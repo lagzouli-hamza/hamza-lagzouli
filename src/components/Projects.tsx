@@ -93,6 +93,7 @@ const Projects = () => {
                   >
                     {project.name}
                   </button>
+                  {project.status && <span className="status">{project.status}</span>}
                 </h3>
                 <p>{project.summary}</p>
                 <Tags items={project.stack.slice(0, 4)} />

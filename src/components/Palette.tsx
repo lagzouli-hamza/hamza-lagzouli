@@ -32,7 +32,7 @@ const Palette = ({ open, onClose, onToggleTheme }: PaletteProps) => {
     { label: "Changer de thème", run: onToggleTheme },
     { label: "Ouvrir LinkedIn", run: () => window.open(person.linkedin, "_blank", "noopener") },
     { label: "Ouvrir GitHub", run: () => window.open(person.github, "_blank", "noopener") },
-    ...projects.map(({ name, links }) => ({
+    ...projects.filter(({ links }) => links.length > 0).map(({ name, links }) => ({
       label: `Lire le code de ${name}`,
       run: () => window.open(links[links.length - 1].href, "_blank", "noopener"),
     })),
