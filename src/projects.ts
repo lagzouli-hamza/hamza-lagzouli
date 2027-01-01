@@ -1,15 +1,18 @@
 import invitation from "./assets/projects/khotoba-invitation.webp";
+import incidentList from "./assets/projects/sgme-detail-pannes.webp";
 import dashboard from "./assets/projects/sgme-tableau-de-bord.webp";
+import { person } from "./data";
 
 export type Project = {
   slug: string;
   name: string;
   summary: string;
-  stack: string;
-  image?: string;
-  need: string;
-  steps: { title: string; text: string }[];
-  choices: { title: string; text: string }[];
+  description: string;
+  image?: { src: string; width: number; height: number; alt: string; note?: string };
+  phoneImage?: { src: string; width: number; height: number };
+  points: string[];
+  stack: string[];
+  links: { label: string; href: string }[];
 };
 
 // Everything below describes what the published code does
@@ -17,108 +20,62 @@ export const projects: Project[] = [
   {
     slug: "khotoba",
     name: "Khotoba",
-    summary: "Invitations de fiançailles, envoyées et suivies par WhatsApp",
-    stack: "JavaScript, Supabase, Node.js",
-    image: invitation,
-    need: "Réunir la carte, l’envoi et les réponses des invités au même endroit, sans compte à créer pour l’invité.",
-    steps: [
-      {
-        title: "Le couple compose sa carte",
-        text: "Noms, date, lieu, thème et langue. Chaque modification s’enregistre dans Supabase.",
-      },
-      {
-        title: "Le bot envoie les invitations",
-        text: "Un service Node.js hébergé sur Railway lit la file d’attente toutes les trois secondes, vérifie que le numéro existe sur WhatsApp, puis envoie le lien personnel.",
-      },
-      {
-        title: "L’invité ouvre la porte",
-        text: "Son lien marque l’invitation comme vue. Il confirme ou décline sur la page et garde son QR code.",
-      },
-      {
-        title: "Le couple voit la réponse arriver",
-        text: "Le tableau de bord se met à jour en direct, sans recharger la page.",
-      },
+    summary: "Invitations de fiançailles envoyées par WhatsApp",
+    description:
+      "Le couple compose son invitation en français, en arabe ou en darija, l’envoie par WhatsApp et suit les réponses en direct.",
+    image: {
+      src: invitation,
+      width: 976,
+      height: 1734,
+      alt: "Invitation de fiançailles Khotoba, avec les noms, la date et le lieu",
+    },
+    points: [
+      "Un bot Node.js lit la file d’attente toutes les trois secondes et envoie à chaque invité son lien personnel.",
+      "L’invité confirme ou décline sans créer de compte, et garde un QR code pour l’entrée.",
+      "Chaque envoi garde une copie figée de la carte : l’invité revoit toujours celle qu’il a reçue.",
+      "Les règles d’accès sont dans PostgreSQL, ligne par ligne : chaque couple ne voit que ses invités.",
     ],
-    choices: [
-      {
-        title: "Une invitation envoyée ne change plus",
-        text: "Chaque envoi garde une copie figée de la carte. Le couple peut modifier la suivante, l’invité revoit toujours celle qu’il a reçue.",
-      },
-      {
-        title: "Chacun ne voit que ses données",
-        text: "Les règles d’accès sont dans PostgreSQL, ligne par ligne. La page publique passe par des fonctions SQL qui ne renvoient qu’une seule invitation.",
-      },
+    stack: ["JavaScript", "Node.js", "Supabase", "PostgreSQL", "Vercel", "Railway"],
+    links: [
+      { label: "Voir la démo", href: "https://khotoba-iota.vercel.app/invite.html?preview=1" },
+      { label: "Code", href: `${person.github}/khotoba` },
     ],
   },
   {
     slug: "sgme",
     name: "SGME",
-    summary: "Le parc informatique d’une entreprise, de l’achat à la réparation",
-    stack: "Java, Spring Boot, React, MySQL",
-    image: dashboard,
-    need: "Suivre chaque équipement, chaque panne et chaque pièce détachée dans un seul outil, avec un accès propre à chaque rôle.",
-    steps: [
-      {
-        title: "Un employé déclare une panne",
-        text: "Il choisit l’équipement et le niveau d’urgence.",
-      },
-      {
-        title: "Un technicien est affecté",
-        text: "Il reçoit une notification, et l’employé est prévenu que sa panne est prise en charge.",
-      },
-      {
-        title: "La réparation consomme des pièces",
-        text: "Le stock est vérifié puis diminué, et chaque mouvement garde le lien avec la réparation et le technicien.",
-      },
-      {
-        title: "La panne est réparée",
-        text: "L’employé et les administrateurs sont notifiés, et un bon d’intervention sort en PDF.",
-      },
+    summary: "Gestion du parc informatique d’une entreprise",
+    description:
+      "Un employé déclare une panne, un technicien la prend en charge, et chaque pièce utilisée sort automatiquement du stock.",
+    image: {
+      src: dashboard,
+      width: 2040,
+      height: 1275,
+      alt: "Tableau de bord SGME : parc total, pannes ouvertes, stock critique et coût de maintenance",
+      note: "Capture réalisée avec des données fictives.",
+    },
+    phoneImage: { src: incidentList, width: 780, height: 1056 },
+    points: [
+      "Quatre rôles avec des accès différents, connexion par JWT.",
+      "Pièces, réparation et statut changent dans une seule transaction : s’il manque une pièce, rien n’est enregistré à moitié.",
+      "Une panne urgente ouverte depuis plus de quatre heures remonte à la direction. Un prêt est rappelé deux jours avant son retour.",
+      "Journal d’audit, exports CSV et bons d’intervention en PDF.",
     ],
-    choices: [
-      {
-        title: "Tout passe, ou rien",
-        text: "Pièces, réparation et statut changent dans une seule transaction. S’il manque une pièce, rien n’est enregistré à moitié.",
-      },
-      {
-        title: "Des alertes qui partent seules",
-        text: "Une panne urgente ouverte depuis plus de quatre heures remonte à la direction. Un prêt est rappelé deux jours avant son retour.",
-      },
-    ],
+    stack: ["Java 17", "Spring Boot", "Spring Security", "JWT", "React", "MySQL"],
+    links: [{ label: "Code", href: `${person.github}/SGME-` }],
   },
   {
     slug: "glag",
     name: "GLAG",
     summary: "Plusieurs boîtes Gmail réunies sur une seule page",
-    stack: "Java, Spring Boot, PostgreSQL, React",
-    need: "Lire plusieurs boîtes Gmail au même endroit, en laissant Google gérer la connexion.",
-    steps: [
-      {
-        title: "L’utilisateur saisit une adresse Gmail",
-        text: "Le serveur crée un lien d’autorisation Google, avec un jeton aléatoire utilisable une seule fois.",
-      },
-      {
-        title: "Google demande son accord",
-        text: "L’application demande l’adresse du compte et la lecture des messages, rien de plus.",
-      },
-      {
-        title: "Le serveur garde l’accès",
-        text: "Il récupère l’adresse réelle auprès de Google, chiffre le jeton et l’enregistre dans PostgreSQL.",
-      },
-      {
-        title: "Les boîtes se rejoignent",
-        text: "Les messages de tous les comptes sont réunis et triés du plus récent au plus ancien.",
-      },
+    description:
+      "Chaque compte se connecte avec Google, puis les messages de toutes les boîtes sont réunis et triés par date.",
+    points: [
+      "Connexion Google OAuth 2.0, avec un jeton aléatoire utilisable une seule fois.",
+      "Les jetons d’accès restent côté serveur : le navigateur ne reçoit que les messages.",
+      "Chiffrement AES-GCM en base, avec un vecteur aléatoire neuf à chaque enregistrement.",
     ],
-    choices: [
-      {
-        title: "Le navigateur ne voit aucun jeton",
-        text: "Les échanges avec Google se font côté serveur. L’interface ne reçoit que les messages.",
-      },
-      {
-        title: "Un chiffrement différent à chaque fois",
-        text: "Les jetons sont chiffrés en AES-GCM avec un vecteur aléatoire neuf : deux valeurs identiques ne se ressemblent pas en base.",
-      },
-    ],
+    stack: ["Java", "Spring Boot", "PostgreSQL", "API Gmail", "React"],
+    links: [{ label: "Code", href: `${person.github}/GLAG` }],
   },
 ];

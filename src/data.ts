@@ -3,6 +3,7 @@ export const person = {
   email: "lagzoulihamza41@gmail.com",
   github: "https://github.com/lagzouli-hamza",
   linkedin: "https://www.linkedin.com/in/hamza-lagzouli/",
+  site: "https://hamza-lagzouli.vercel.app/",
 };
 
 export const experiences = [
@@ -10,6 +11,7 @@ export const experiences = [
     period: "2023 à 2026",
     role: "Technicien informatique et développeur d’outils d’automatisation",
     place: "STE Web Media Network, Tanger",
+    tags: ["JavaScript", "iMacros", "Serveurs", "Réseaux"],
     points: [
       "Applications internes conçues à partir des besoins des équipes",
       "Scripts JavaScript et iMacros pour supprimer les tâches répétitives",
@@ -18,9 +20,10 @@ export const experiences = [
     ],
   },
   {
-    period: "Février à avril 2023",
+    period: "février à avril 2023",
     role: "Opérateur de production, ferrage",
     place: "Stellantis, Kénitra",
+    tags: [],
     points: ["Montage et assemblage des portes sur la chaîne automobile"],
   },
 ];
@@ -43,27 +46,20 @@ export const education = [
   },
 ];
 
-export const skills = [
-  {
-    title: "Back-end",
-    items: ["Java", "Spring Boot", "Spring Security", "JPA / Hibernate", "API REST", "JWT", "Node.js"],
-  },
-  {
-    title: "Front-end",
-    items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
-  },
-  { title: "Données", items: ["MySQL", "Oracle", "SQL", "UML"] },
-  {
-    title: "Systèmes",
-    items: ["Serveurs", "Réseaux", "Adressage IP", "Automatisation", "Git"],
-  },
+export const otherSkills = [
+  "API REST",
+  "JWT",
+  "UML",
+  "Réseaux",
+  "Serveurs",
+  "Automatisation",
 ];
 
 export const certifications = [
-  "CCNA: Introduction to Networks",
-  "CCNA: Switching, Routing and Wireless Essentials",
-  "IT Essentials",
-  "Programming Essentials in Python",
-  "Programming Essentials in C",
-  "JavaScript Essentials 1",
+  { title: "CCNA : Introduction to Networks", issuer: "Cisco" },
+  { title: "CCNA : Switching, Routing and Wireless Essentials", issuer: "Cisco" },
+  { title: "IT Essentials", issuer: "Cisco" },
+  { title: "Programming Essentials in Python", issuer: "Cisco" },
+  { title: "Programming Essentials in C", issuer: "Cisco" },
+  { title: "JavaScript Essentials 1", issuer: "Cisco" },
 ];

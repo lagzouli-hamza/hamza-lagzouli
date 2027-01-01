@@ -30,6 +30,14 @@
         "sameAs": ["https://www.linkedin.com/in/hamza-lagzouli/", "https://github.com/lagzouli-hamza"]
       }
     </script>
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      try {
+        var saved = localStorage.getItem("theme");
+      } catch (error) {}
+      document.documentElement.dataset.theme =
+        saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
     <title>Hamza Lagzouli | Développeur Full Stack</title>
     <meta
       name="description"
