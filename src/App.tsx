@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Award } from "lucide-react";
+import Activity from "./components/Activity";
 import CopyButton from "./components/CopyButton";
 import Cover from "./components/Cover";
 import Cursor from "./components/Cursor";
@@ -59,6 +60,7 @@ const App = () => {
         </Section>
 
         <Projects />
+        <Activity />
         <Experience />
 
         <Section id="technologies" title="Technologies">
